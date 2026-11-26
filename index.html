@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPU Library Seat Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LPU <b>Library</b></span></a>
+    <nav><a href="#booking">Book a seat</a><a href="#my-booking">My booking</a></nav>
+    <span class="campus-tag">STUDENT SPACE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A BETTER WAY TO STUDY</p>
+        <h1>Your study spot,<br><span>reserved.</span></h1>
+        <p class="hero-text">Skip the wait and spend more time learning. Choose a library, pick a time slot, and reserve your seat in a few clicks.</p>
+        <a class="primary-link" href="#booking">Find a seat <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="book book-one"></div><div class="book book-two"></div>
+        <div class="desk"></div><div class="chair"></div>
+        <div class="floating-note">✦ Focus mode: ON</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Booking benefits">
+      <div><strong>01</strong><span>Choose your library</span></div>
+      <div><strong>02</strong><span>See seat availability</span></div>
+      <div><strong>03</strong><span>Reserve in seconds</span></div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAN YOUR SESSION</p><h2>Find your seat</h2></div>
+        <p class="muted">Select a date and time to view the demo seat map.</p>
+      </div>
+
+      <div class="booking-layout">
+        <aside class="filters panel">
+          <label for="library">Library</label>
+          <select id="library">
+            <option value="Central Library">Central Library</option>
+            <option value="Block  बनी Library">Block Library (demo)</option>
+          </select>
+          <label for="booking-date">Date</label>
+          <input id="booking-date" type="date">
+          <label for="time-slot">Time slot</label>
+          <select id="time-slot">
+            <option>09:00 AM – 11:00 AM</option>
+            <option>11:00 AM – 01:00 PM</option>
+            <option>01:00 PM – 03:00 PM</option>
+            <option>03:00 PM – 05:00 PM</option>
+            <option>05:00 PM – 07:00 PM</option>
+          </select>
+          <div class="legend">
+            <span><i class="dot available"></i> Available</span>
+            <span><i class="dot selected"></i> Selected</span>
+            <span><i class="dot booked"></i> Booked</span>
+          </div>
+          <p class="small-note">Demo prototype: seat availability is stored only in this browser and is not connected to LPU's actual library system.</p>
+        </aside>
+
+        <div class="seat-panel panel">
+          <div class="seat-panel-head"><div><h3>Reading area</h3><p class="muted" id="seat-summary">Choose an available seat</p></div><span class="floor-pill">GROUND FLOOR · DEMO</span></div>
+          <div class="screen-label">FRONT / QUIET STUDY ZONE</div>
+          <div class="seat-grid" id="seat-grid" aria-label="Library seats"></div>
+          <div class="selection-bar"><div><span class="muted">Your selection</span><strong id="selected-seat">No seat selected</strong></div><button id="reserve-btn" disabled>Reserve seat <span>→</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="my-booking-section" id="my-booking">
+      <div class="section-heading"><div><p class="eyebrow">YOUR STUDY PLAN</p><h2>My reservation</h2></div></div>
+      <div class="booking-result panel" id="booking-result"><div class="empty-icon">⌁</div><div><h3>No active reservation</h3><p class="muted">Your confirmed demo booking will appear here.</p></div></div>
+    </section>
+
+    <footer><span> LPU Library Seat Booking · Student prototype</span><span>Study smarter. Save your time.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
